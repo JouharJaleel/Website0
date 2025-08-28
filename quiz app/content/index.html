@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css" />
+ 
+</head>
+<body>
+
+  
+  <div class="background-carousel">
+    <div class="bg-slide" style="background-image: url('https://media.istockphoto.com/id/1186386668/vector/quiz-in-comic-pop-art-style-quiz-brainy-game-word-vector-illustration-design.jpg?s=612x612&w=0&k=20&c=mBQMqQ6kZuC9ZyuV5_uCm80QspqSJ7vRm0MfwL3KLZY=');"></div>
+    <div class="bg-slide" style="background-image: url('https://img.freepik.com/premium-vector/quiz-comic-pop-art-style-quiz-brainy-game-word-vector-illustration-design_180786-81.jpg?semt=ais_hybrid&w=740');"></div>
+    <div class="bg-slide" style="background-image: url('https://cdn.pixabay.com/photo/2024/10/31/10/08/quiz-9163786_640.jpg');"></div>
+  </div>
+
+  
+  <div class="quiz-container" id="quiz">
+    <h2 id="question">Loading...</h2>
+    <ul>
+      <li><input type="radio" name="answer" id="a" class="answer" /><label for="a" id="a_text"></label></li>
+      <li><input type="radio" name="answer" id="b" class="answer" /><label for="b" id="b_text"></label></li>
+      <li><input type="radio" name="answer" id="c" class="answer" /><label for="c" id="c_text"></label></li>
+      <li><input type="radio" name="answer" id="d" class="answer" /><label for="d" id="d_text"></label></li>
+    </ul>
+    <button id="submit">Submit</button>
+  </div>
+
+  
+  <script src="script.js"></script>
+  <script>
+    
+    const slides = document.querySelectorAll(".bg-slide");
+    let current = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === index) slide.classList.add("active");
+      });
+    }
+
+    function startCarousel() {
+      showSlide(current);
+      current = (current + 1) % slides.length;
+    }
+
+    startCarousel();
+    setInterval(startCarousel, 4000); // Change slide every 4 seconds
+  </script>
+</body>
+</html>
